@@ -1,4 +1,4 @@
-FROM docker.io/library/node:26.13.1-trixie-slim
+FROM docker.io/library/node:26.14.0-trixie-slim
 # TODO: Remove package upgrades once base image includes libzstd1 >= 1.5.7+dfsg-1+deb13u1 (CVE-2026-124851)
 # hadolint ignore=DL3008
 RUN apt-get update \
