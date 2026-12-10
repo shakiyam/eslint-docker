@@ -1,8 +1,7 @@
 FROM docker.io/library/node:26.14.0-trixie-slim
-# TODO: Remove package upgrades once base image includes libzstd1 >= 1.5.7+dfsg-1+deb13u1 (CVE-2026-124851) and libssl3t64 >= 3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709)
-# hadolint ignore=DL3008
+# Upgrade Debian packages so security fixes land before the base image is rebuilt with them
 RUN apt-get update \
-  && apt-get -y --no-install-recommends --only-upgrade install libzstd1 libssl3t64 openssl-provider-legacy \
+  && apt-get -y upgrade \
   && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json /app/
 WORKDIR /app
@@ -14,5 +13,8 @@ WORKDIR /work
 # nobody:nogroup
 USER 65534:65534
 ARG SOURCE_COMMIT
-LABEL org.opencontainers.image.revision=$SOURCE_COMMIT
+# Only CI passes BUILD_DATE; local builds leave it empty so an unchanged build keeps its image ID
+ARG BUILD_DATE
+LABEL org.opencontainers.image.revision=$SOURCE_COMMIT \
+  org.opencontainers.image.created=$BUILD_DATE
 ENTRYPOINT ["eslint"]
