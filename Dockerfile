@@ -1,4 +1,4 @@
-FROM docker.io/library/node:26.14.0-trixie-slim
+FROM docker.io/library/node:26.15.0-trixie-slim
 # Upgrade Debian packages so security fixes land before the base image is rebuilt with them
 RUN apt-get update \
   && apt-get -y upgrade \
