@@ -1,6 +1,11 @@
 eslint-docker
 =============
 
+> [!WARNING]
+> This project is archived and no longer maintained.
+> Consider using [Oxlint](https://github.com/oxc-project/oxc) instead, which is significantly faster and supports most of the ESLint core rules.
+> Standalone binaries are available from [its releases](https://github.com/oxc-project/oxc/releases).
+
 [ESLint](https://github.com/eslint/eslint) Docker Image with [@eslint/js](https://github.com/eslint/eslint/tree/main/packages/js)
 
 How to Use
